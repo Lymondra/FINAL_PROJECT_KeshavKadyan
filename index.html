@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shake Sahab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Shakes, mocktails and light bites to take away in Krishna Nagar, Delhi.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&family=Yatra+One&display=swap">
+<style>
+/* Layout: full-width colour bands, 1240px content, oversized type beside a glass */
+:root{--jamun:#2A0F3A;--rose:#FFD3DE;--malai:#FFF8F6;--gulab:#D6336C;--ocean:#1457C9;--mango:#FFB21C;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;--hindi:"Yatra One",serif;
+--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--malai);color:var(--jamun);font:400 17px/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--rose);z-index:10}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ocean);outline-offset:3px}
+.visit :focus-visible,footer :focus-visible{outline-color:var(--mango)}
+.wrap{max-width:1272px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance}
+h1{font-size:clamp(52px,9vw,128px);font-weight:800;letter-spacing:-.03em;line-height:.92}
+h2{font-size:clamp(36px,5.4vw,72px);font-weight:800;letter-spacing:-.02em;line-height:1}
+h3{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+section{padding-block:clamp(64px,8vw,104px)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--rose);border-bottom:1px solid transparent;transition:background .25s,border-color .25s}
+header.solid{background:var(--malai);border-color:#2a0f3a22}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
+.logo{font:800 22px var(--display);text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:24px;font-weight:600}
+nav a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s}
+nav a:hover{background-size:100% 2px}
+.btn{display:inline-block;background:var(--jamun);color:var(--malai);border:2px solid var(--jamun);border-radius:99px;padding:10px 22px;font:700 15px var(--body);text-decoration:none;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.btn:hover{background:var(--gulab);border-color:var(--gulab);transform:translateY(-2px)}
+.btn.line{background:transparent;color:var(--jamun)}
+.btn.line:hover{color:#fff;background:var(--gulab)}
+.hero{background:var(--rose);padding-block:24px 64px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:center}
+.hero .wrap>*{min-width:0}
+.hindi{font:400 clamp(24px,3vw,40px)/1.2 var(--hindi);color:var(--gulab);margin-bottom:16px}
+h1 span{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.1em}
+h1 b{display:block;font-weight:800;animation:rise .9s var(--ease) backwards}
+h1 span:nth-child(2) b{animation-delay:.11s}h1 span:nth-child(3) b{animation-delay:.22s;color:var(--gulab)}
+@keyframes rise{from{transform:translateY(105%)}}
+@keyframes settle{from{transform:translateY(40px) rotate(6deg)}}
+.lead{max-width:44ch;margin-block:24px;font-size:19px}
+.actions{display:flex;flex-wrap:wrap;gap:16px}
+.stage{text-align:center;position:relative}
+.stage .glass{width:min(100%,380px);animation:settle .9s var(--ease) backwards}
+.glass{display:inline-block;max-width:100%;overflow:visible}
+.glass path{transition:fill .6s}
+.dot{position:absolute;border-radius:50%;background:var(--mango);width:76px;height:76px;left:4%;top:14%}
+.dot.b{width:34px;height:34px;left:auto;right:6%;top:60%;background:var(--ocean)}
+.flavours{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px;position:relative}
+.flavours button{display:flex;align-items:center;gap:8px;border:2px solid transparent;border-radius:99px;background:var(--malai);color:var(--jamun);padding:6px 14px;font:600 14px var(--body);cursor:pointer}
+.flavours button[aria-pressed=true]{border-color:var(--jamun)}
+.flavours i{width:12px;height:12px;border-radius:50%}
+.ticker{background:var(--mango);overflow:hidden;white-space:nowrap;padding-block:14px;font:700 24px var(--display)}
+.track{display:inline-flex;animation:slide 32s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.track span::after{content:"✦";margin-inline:28px;color:var(--gulab)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.intro .wrap{display:grid;grid-template-columns:5fr 7fr;gap:64px}
+.intro p.big{font-size:clamp(20px,2.2vw,28px);line-height:1.45}
+.says{list-style:none;margin-top:40px}
+.says li{font:700 clamp(24px,3vw,38px)/1.15 var(--display);padding-block:16px;border-top:2px solid var(--jamun)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;margin-bottom:40px}
+.ctrl{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;font-weight:700}
+.drinks{background:var(--rose)}
+.rail{list-style:none;display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:10px 16px;scrollbar-width:thin}
+.card{flex:0 0 calc((100% - 48px)/3);min-width:0;scroll-snap-align:start;transition:transform .3s}
+.card:hover{transform:translateY(-8px)}
+.frame{aspect-ratio:4/5;border-radius:200px 200px 12px 12px;display:grid;place-items:center;margin-bottom:16px}
+.frame .glass{width:62%;transition:transform .3s}
+.card:hover .glass{transform:rotate(-4deg) scale(1.04)}
+.card p{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.menu ul{list-style:none;margin-top:40px;border-bottom:2px solid var(--jamun)}
+.menu li{display:grid;grid-template-columns:5fr 7fr;gap:24px;align-items:center;padding:24px 0;border-top:2px solid var(--jamun);transition:background .25s,padding .25s,color .25s}
+.menu li:hover{background:var(--jamun);color:var(--malai);padding-inline:24px}
+.menu h3{font-size:clamp(24px,3vw,40px)}
+.note{margin-top:24px;max-width:60ch}
+.visit{background:var(--ocean);color:#fff}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.visit .wrap>*{min-width:0}
+.status{display:inline-block;margin-top:24px;background:var(--mango);color:var(--jamun);border-radius:99px;padding:6px 16px;font-weight:700}
+address{font-style:normal;font-size:22px;margin-block:24px;max-width:28ch}
+.phone{font:800 clamp(34px,4.5vw,56px)/1.1 var(--display);margin-bottom:24px;user-select:all}
+.visit .btn{background:#fff;border-color:#fff;color:var(--jamun)}
+.visit .btn:hover{background:var(--mango);border-color:var(--mango)}
+dl{align-self:start}
+dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:20px;border-top:1px solid #ffffff66;font-size:20px;font-variant-numeric:tabular-nums}
+dt{font-weight:700}
+footer{background:var(--jamun);color:var(--malai);padding-block:64px 32px}
+.mega{font:800 clamp(50px,13vw,176px)/.95 var(--display);letter-spacing:-.03em;color:var(--mango)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin-top:40px}
+.foot nav{flex-wrap:wrap}
+.js .reveal{translate:0 32px;transition:translate .7s var(--ease)}
+.js .reveal.in{translate:0 0}
+@media(max-width:900px){.hero .wrap,.intro .wrap,.visit .wrap{grid-template-columns:1fr}.card{flex-basis:calc((100% - 24px)/2)}}
+@media(max-width:640px){header nav{display:none}.card{flex-basis:84%}.menu li{grid-template-columns:1fr;gap:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{translate:none}.ticker{white-space:normal}.track{flex-wrap:wrap}.track span[aria-hidden],.track .copy{display:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><a class="logo" href="#top">Shake Sahab</a>
+<nav aria-label="Main"><a href="#drinks">Signatures</a><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
+<a class="btn" href="tel:+919999337866">Call us</a></div></header>
+<main id="top">
+<div class="hero"><div class="wrap">
+<div><p class="hindi" lang="hi">शेक साहब</p>
+<h1><span><b>Thick shakes.</b></span><span><b>Cold fizz.</b></span><span><b>To go.</b></span></h1>
+<p class="lead">Shakes, mocktails and light bites for takeaway, on Lal Quarters Road in Krishna Nagar, Delhi.</p>
+<div class="actions"><a class="btn" href="#menu">See the menu</a><a class="btn line" href="#visit">Find the shop</a></div></div>
+<div class="stage"><span class="dot" data-speed=".14"></span><span class="dot b" data-speed="-.1"></span>
+<svg class="glass main" viewBox="0 0 220 340" aria-hidden="true">
+<rect class="straw" x="126" y="8" width="14" height="150" rx="7" fill="#2A0F3A" transform="rotate(14 133 80)"/>
+<path d="M42 96H178L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#FFC1D3" style="fill:var(--l1,#FFC1D3)"/>
+<path d="M50 190Q80 172 110 190T170 190L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#F48BAE" style="fill:var(--l2,#F48BAE)"/>
+<path d="M56 262Q82 248 110 262T164 262L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#D6336C" style="fill:var(--l3,#D6336C)"/>
+<path d="M62 120L74 296" stroke="#fff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M42 96H178L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="none" stroke="#2A0F3A" stroke-width="4"/>
+<path d="M45 100C40 72 70 66 80 76C86 48 140 48 144 74C160 62 184 74 175 100Z" fill="#FFF8F6"/><circle cx="112" cy="62" r="17" fill="#D6336C"/><path d="M112 47q6-24 26-30" stroke="#2A0F3A" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+<div class="flavours" role="group" aria-label="Pick a flavour colour"><button type="button" aria-pressed="true" data-c="#FFC1D3,#F48BAE,#D6336C"><i style="background:#F48BAE"></i>Rose</button><button type="button" aria-pressed="false" data-c="#BDE8FF,#35A7E8,#1457C9"><i style="background:#35A7E8"></i>Blue Ocean</button><button type="button" aria-pressed="false" data-c="#C98F65,#8B5233,#4A2416"><i style="background:#8B5233"></i>Brownie</button><button type="button" aria-pressed="false" data-c="#FFE2A0,#FFC14D,#D98A12"><i style="background:#FFC14D"></i>Butterscotch</button></div></div>
+</div></div>
+<div class="ticker" aria-label="On the menu"><div class="track"><span>Milk shakes</span><span>Thick shakes</span><span>Mocktails</span><span>Cold coffee</span><span>Waffles</span><span>Mini pancakes</span><span>Turkish milk cake</span><span>Desserts</span><span>Fries</span><span class="copy" aria-hidden="true" style="display:none"></span><span aria-hidden="true">Milk shakes</span><span aria-hidden="true">Thick shakes</span><span aria-hidden="true">Mocktails</span><span aria-hidden="true">Cold coffee</span><span aria-hidden="true">Waffles</span><span aria-hidden="true">Mini pancakes</span><span aria-hidden="true">Turkish milk cake</span><span aria-hidden="true">Desserts</span><span aria-hidden="true">Fries</span></div></div>
+
+<section class="intro"><div class="wrap reveal">
+<h2>A small counter with a long list.</h2>
+<div><p class="big">Shake Sahab keeps it simple. Walk up, pick a flavour, and take it with you. The list runs from milk shakes and thick shakes to mocktails, cold coffee and waffles.</p>
+<ul class="says"><li>Pick a flavour.</li><li>Take it with you.</li><li>₹1–400 per person.</li></ul></div></div></section>
+
+<section class="drinks" id="drinks"><div class="wrap reveal">
+<div class="head"><h2>Signature pours</h2><div class="ctrl"><span id="count" aria-live="polite">1 / 5</span><button class="btn line" id="prev" type="button">Previous</button><button class="btn line" id="next" type="button">Next</button></div></div>
+<ul class="rail" id="rail" tabindex="0" aria-label="Signature drinks"><li class="card"><div class="frame" style="background:#FFE08A"><svg class="glass " viewBox="0 0 220 340" aria-hidden="true">
+<rect class="straw" x="126" y="8" width="14" height="150" rx="7" fill="#2A0F3A" transform="rotate(14 133 80)"/>
+<path d="M42 96H178L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#BDE8FF" style="fill:var(--l1,#BDE8FF)"/>
+<path d="M50 190Q80 172 110 190T170 190L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#35A7E8" style="fill:var(--l2,#35A7E8)"/>
+<path d="M56 262Q82 248 110 262T164 262L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#1457C9" style="fill:var(--l3,#1457C9)"/>
+<path d="M62 120L74 296" stroke="#fff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M42 96H178L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="none" stroke="#2A0F3A" stroke-width="4"/>
+<g transform="translate(166 84)"><circle r="34" fill="#A8C94A"/><circle r="27" fill="#F1F7C9"/><path d="M0-27V27M-27 0H27M-19-19L19 19M19-19L-19 19" stroke="#A8C94A" stroke-width="3"/></g></svg></div><h3>Blue Ocean Mocktail</h3><p>Mocktail</p></li><li class="card"><div class="frame" style="background:#F1DCC8"><svg class="glass " viewBox="0 0 220 340" aria-hidden="true">
+<rect class="straw" x="126" y="8" width="14" height="150" rx="7" fill="#2A0F3A" transform="rotate(14 133 80)"/>
+<path d="M42 96H178L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#C98F65" style="fill:var(--l1,#C98F65)"/>
+<path d="M50 190Q80 172 110 190T170 190L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#8B5233" style="fill:var(--l2,#8B5233)"/>
+<path d="M56 262Q82 248 110 262T164 262L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#4A2416" style="fill:var(--l3,#4A2416)"/>
+<path d="M62 120L74 296" stroke="#fff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M42 96H178L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="none" stroke="#2A0F3A" stroke-width="4"/>
+<path d="M45 100C40 72 70 66 80 76C86 48 140 48 144 74C160 62 184 74 175 100Z" fill="#FFF8F6"/><rect x="136" y="40" width="30" height="46" rx="5" fill="#5A2E1B" transform="rotate(24 151 63)"/><rect x="70" y="52" width="24" height="24" rx="4" fill="#7A4228" transform="rotate(-18 82 64)"/></svg></div><h3>Brownie Delight</h3><p>Shake</p></li><li class="card"><div class="frame" style="background:#D9E8B0"><svg class="glass " viewBox="0 0 220 340" aria-hidden="true">
+<rect class="straw" x="126" y="8" width="14" height="150" rx="7" fill="#2A0F3A" transform="rotate(14 133 80)"/>
+<path d="M42 96H178L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#FFC1D3" style="fill:var(--l1,#FFC1D3)"/>
+<path d="M50 190Q80 172 110 190T170 190L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#F48BAE" style="fill:var(--l2,#F48BAE)"/>
+<path d="M56 262Q82 248 110 262T164 262L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#D6336C" style="fill:var(--l3,#D6336C)"/>
+<path d="M62 120L74 296" stroke="#fff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M42 96H178L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="none" stroke="#2A0F3A" stroke-width="4"/>
+<path d="M45 100C40 72 70 66 80 76C86 48 140 48 144 74C160 62 184 74 175 100Z" fill="#FFF8F6"/><g fill="#D6336C"><ellipse cx="88" cy="70" rx="14" ry="8" transform="rotate(-30 88 70)"/><ellipse cx="124" cy="56" rx="14" ry="8" transform="rotate(20 124 56)"/><ellipse cx="150" cy="78" rx="12" ry="7" transform="rotate(50 150 78)"/></g></svg></div><h3>Rose Shake</h3><p>Shake</p></li><li class="card"><div class="frame" style="background:#FFE3C2"><svg class="glass " viewBox="0 0 220 340" aria-hidden="true">
+<rect class="straw" x="126" y="8" width="14" height="150" rx="7" fill="#2A0F3A" transform="rotate(14 133 80)"/>
+<path d="M42 96H178L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#D9A574" style="fill:var(--l1,#D9A574)"/>
+<path d="M50 190Q80 172 110 190T170 190L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#A5673C" style="fill:var(--l2,#A5673C)"/>
+<path d="M56 262Q82 248 110 262T164 262L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#5A2E1B" style="fill:var(--l3,#5A2E1B)"/>
+<path d="M62 120L74 296" stroke="#fff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M42 96H178L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="none" stroke="#2A0F3A" stroke-width="4"/>
+<path d="M45 100C40 72 70 66 80 76C86 48 140 48 144 74C160 62 184 74 175 100Z" fill="#FFF8F6"/><rect x="136" y="40" width="30" height="46" rx="5" fill="#5A2E1B" transform="rotate(24 151 63)"/><rect x="70" y="52" width="24" height="24" rx="4" fill="#7A4228" transform="rotate(-18 82 64)"/></svg></div><h3>Nutella Shake</h3><p>Shake</p></li><li class="card"><div class="frame" style="background:#E5D6F5"><svg class="glass " viewBox="0 0 220 340" aria-hidden="true">
+<rect class="straw" x="126" y="8" width="14" height="150" rx="7" fill="#2A0F3A" transform="rotate(14 133 80)"/>
+<path d="M42 96H178L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#FFE2A0" style="fill:var(--l1,#FFE2A0)"/>
+<path d="M50 190Q80 172 110 190T170 190L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#FFC14D" style="fill:var(--l2,#FFC14D)"/>
+<path d="M56 262Q82 248 110 262T164 262L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="#D98A12" style="fill:var(--l3,#D98A12)"/>
+<path d="M62 120L74 296" stroke="#fff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M42 96H178L160 312Q159 326 144 326H76Q61 326 60 312Z" fill="none" stroke="#2A0F3A" stroke-width="4"/>
+<path d="M45 100C40 72 70 66 80 76C86 48 140 48 144 74C160 62 184 74 175 100Z" fill="#FFF8F6"/><circle cx="112" cy="62" r="17" fill="#D6336C"/><path d="M112 47q6-24 26-30" stroke="#2A0F3A" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><h3>Butterscotch Shake</h3><p>Shake</p></li></ul></div></section>
+
+<section class="menu" id="menu"><div class="wrap reveal">
+<h2>What’s on the menu</h2><ul><li><h3>Milk shakes</h3><p>Rose, Butterscotch, Nutella</p></li><li><h3>Thick shakes</h3><p>Spoon-thick, for slow afternoons</p></li><li><h3>Mocktails</h3><p>Blue Ocean, Bubble Gum, Green Apple, Mango Mojito, Orange, Kala Khatta, Masala Soda, Fresh Lime Soda, Cranberry Soda, Lemon Iced Tea, Peach Iced Tea</p></li><li><h3>Cold coffee</h3><p>Including Hazelnut and Irish flavours</p></li><li><h3>Waffles and pancakes</h3><p>Waffles and mini pancakes</p></li><li><h3>Sweet things</h3><p>Turkish milk cake and desserts</p></li><li><h3>Fries</h3><p>Something salty between sips</p></li></ul>
+<p class="note">Flavours and prices can change. Ask at the counter or call before you come.</p></div></section>
+
+<section class="visit" id="visit"><div class="wrap reveal">
+<div><h2>Come by Krishna Nagar</h2><p class="status" id="status">Takeaway counter</p>
+<address>A-2/52, Lal Quarters Rd, Block A, Krishna Nagar, Delhi 110051</address>
+<p class="phone">099993 37866</p>
+<div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Shake+Sahab+A-2%2F52+Lal+Quarters+Rd+Krishna+Nagar+Delhi+110051">Get directions</a><button class="btn" id="copy" type="button">Copy number</button></div></div>
+<dl><div><dt>Monday</dt><dd>1:30 PM – 12 midnight</dd></div><div><dt>Tuesday to Sunday</dt><dd>1:00 PM – 12 midnight</dd></div><div><dt>Service</dt><dd>Takeaway</dd></div></dl>
+</div></section>
+</main>
+<footer><div class="wrap"><p class="mega">Shake Sahab</p>
+<div class="foot"><p>A-2/52, Lal Quarters Rd, Krishna Nagar, Delhi 110051<br>099993 37866</p>
+<nav aria-label="Footer"><a href="#drinks">Signatures</a><a href="#menu">Menu</a><a href="#visit">Visit</a><a href="#top">Back to top</a></nav></div></div></footer>
+<script>
+(()=>{
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const header=$('header'), dots=all('.dot'), straw=$('.main .straw');
+const scroll=()=>{header.classList.toggle('solid',scrollY>24);
+ if(!calm&&scrollY<900){dots.forEach(d=>d.style.marginTop=Math.max(-60,Math.min(60,scrollY*d.dataset.speed))+'px');straw.style.translate='0 '+Math.min(24,scrollY*.06)+'px';}};
+addEventListener('scroll',scroll,{passive:true});scroll();
+const main=$('.main');
+all('.flavours button').forEach(b=>b.onclick=()=>{b.dataset.c.split(',').forEach((c,i)=>main.style.setProperty('--l'+(i+1),c));
+ all('.flavours button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+if('IntersectionObserver' in window&&!calm){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08});
+ document.documentElement.classList.add('js');all('.reveal').forEach(el=>io.observe(el));}
+const rail=$('#rail'), cards=all('.card');
+const step=()=>cards[1].offsetLeft-cards[0].offsetLeft;
+const index=()=>Math.round(rail.scrollLeft/step());
+const update=()=>{const end=rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-4;
+ $('#count').textContent=(end?cards.length:index()+1)+' / '+cards.length;
+ $('#prev').disabled=rail.scrollLeft<4;$('#next').disabled=end;};
+$('#prev').onclick=()=>rail.scrollBy({left:-step(),behavior:calm?'auto':'smooth'});
+$('#next').onclick=()=>rail.scrollBy({left:step(),behavior:calm?'auto':'smooth'});
+rail.addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+const mins=+p.hour*60+ +p.minute, opens=p.weekday==='Mon'?810:780;
+$('#status').textContent=mins>=opens?'Open now until midnight':'Closed now. Opens '+(p.weekday==='Mon'?'1:30 PM':'1:00 PM')+' today';
+$('#copy').onclick=e=>{const done=()=>e.target.textContent='Number copied';
+ const fail=()=>{getSelection().selectAllChildren($('.phone'));e.target.textContent='Number selected';};
+ navigator.clipboard?navigator.clipboard.writeText('099993 37866').then(done,fail):fail();};
+})();
+</script>
+</body>
+</html>
